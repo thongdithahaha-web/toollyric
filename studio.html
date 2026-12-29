@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>Studio | LyricCode</title>
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Phudu:wght@900&family=Anton&family=Be+Vietnam+Pro:ital,wght@0,500;0,700;0,900;1,900&family=Saira+Condensed:wght@800&family=Unbounded:wght@900&family=Dela+Gothic+One&family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Archivo+Narrow:wght@600&family=Allura&family=Playfair+Display:ital,wght@1,900&family=Montserrat:ital,wght@1,900&family=Lora:wght@500&family=Vujahday+Script&family=Praise&family=Charm:wght@700&family=Protest+Revolution&family=Handjet:wght@700&family=Playwrite+VN&family=Mali:wght@700&family=JetBrains+Mono:wght@800&family=VT323&family=Baloo+2:wght@800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/vendor/three/build/three.module.js",
+          "three/addons/": "/vendor/three/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body data-tab="script">
+    <header class="topbar">
+      <a href="/" class="brand" aria-label="Về trang chủ LyricCode"><img src="assets/logo.svg" alt="" /><span>LyricCode</span></a>
+
+      <div class="topbar-music">
+        <input id="audio-input" class="sr-only" type="file" accept="audio/*,video/*" />
+        <label class="key sky small" for="audio-input" aria-label="Chọn nhạc" title="Chọn nhạc"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#music" /></svg><span><span class="wide">Chọn nhạc</span><span class="slim">Nhạc</span></span></label>
+        <button id="btn-tiktok" class="key pink small" type="button" aria-label="Dán link TikTok" title="Dán link TikTok"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#link" /></svg><span>Dán link<span class="wide"> TikTok</span></span></button>
+        <button id="btn-demo" class="key small" type="button"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#disc" /></svg>Nhạc mẫu</button>
+        <button class="key butter small top-gift" type="button" data-present data-gift><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#gift" /></svg>Gói quà</button>
+      </div>
+
+      <div class="topbar-right">
+        <div id="user-badge" class="user-badge" hidden>
+          <span id="user-email-label" class="user-email"></span>
+          <button class="text-btn" data-logout type="button">Thoát</button>
+        </div>
+        <button id="btn-open-auth" class="key small" type="button" aria-label="Đăng nhập" title="Đăng nhập"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#user" /></svg><span class="auth-say">Đăng nhập</span></button>
+        <button id="btn-wallet" class="key butter small" type="button" title="Mở ví Xu">
+          <span class="coin" aria-hidden="true"></span>
+          <span id="xu-balance-label" class="tabular">0 Xu</span>
+        </button>
+        <a href="/admin" id="btn-admin-panel" class="key butter small" title="Trang quản trị Admin">Quản trị</a>
+        <button id="btn-admin-signout" class="key small" type="button" title="Thoát phiên Admin">Thoát Admin</button>
+        <button id="btn-menu" class="key small menu-key" type="button" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#menu" /></svg></button>
+      </div>
+    </header>
+
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+    <main class="studio">
+      <section class="stage" aria-label="Xem trước video">
+        <div class="canvas-well gingham">
+          <img class="dancer left" src="assets/memes/meo-trang.webp" alt="" />
+          <div class="phone-stage">
+            <canvas id="preview-canvas" width="540" height="960"></canvas>
+            <canvas id="reel-ghost" class="reel-only" width="540" height="960" data-side="next" aria-hidden="true"></canvas>
+            <span class="reel-only reel-pause" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4" /></svg></span>
+            <span class="reel-only reel-track" aria-hidden="true"><i id="reel-bar"></i></span>
+            <div id="export-overlay" class="export-overlay" hidden>
+              <div class="export-card">
+                <img class="export-cat" src="assets/cat-sing.svg" alt="" />
+                <div id="export-status" class="export-status tabular">Đang xuất video</div>
+                <div class="export-bar-track">
+                  <div id="export-bar-fill" class="export-bar-fill"></div>
+                </div>
+                <button id="btn-cancel-export" class="key small" type="button"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#close" /></svg>Hủy xuất</button>
+              </div>
+            </div>
+          </div>
+          <img class="dancer right" src="assets/memes/cho-shiba.webp" alt="" />
+          <button id="btn-reel" class="key small open-reel" type="button" aria-label="Lướt mẫu" title="Vuốt để đổi mẫu trên cả màn hình"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#swipe" /></svg><span>Lướt mẫu</span></button>
+          <button class="key butter small open-gift" type="button" data-present data-gift aria-label="Gói quà tặng" title="Gói quà tặng"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#gift" /></svg></button>
+
+          <!-- LƯỚT MẪU: chỉ hiện khi body có is-reel -->
+          <div class="reel-only reel-top">
+            <button id="reel-link" class="key small" type="button" aria-label="Dán link khác" title="Dán link khác"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#link" /></svg></button>
+            <p id="reel-name" class="reel-name" aria-live="polite"></p>
+            <button id="reel-color" class="key small" type="button" aria-label="Đổi màu" title="Đổi màu (phím ← →)"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#palette" /></svg></button>
+          </div>
+          <div class="reel-only reel-side">
+            <button id="reel-up" class="key" type="button" aria-label="Kiểu trước" title="Kiểu trước (phím ↑)"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#up" /></svg></button>
+            <button id="reel-down" class="key" type="button" aria-label="Kiểu tiếp theo" title="Kiểu tiếp theo (phím ↓)"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#down" /></svg></button>
+          </div>
+          <div id="reel-colors" class="reel-only reel-colors" role="group" aria-label="Màu video"></div>
+          <button id="reel-sound" class="key butter reel-only reel-sound" type="button" hidden><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#sound" /></svg>Bật tiếng</button>
+          <p id="reel-hint" class="reel-only reel-hint" hidden>Vuốt lên để đổi mẫu</p>
+          <div class="reel-only reel-dock">
+            <button id="reel-photo" class="key" type="button" aria-label="Thêm ảnh của bạn" title="Thêm ảnh của bạn"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#photo" /></svg></button>
+            <button id="reel-edit" class="key" type="button"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#pencil" /></svg>Chỉnh thêm</button>
+            <button id="reel-save" class="key pink" type="button"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#download" /></svg><span>Lưu video<small id="reel-len" class="tabular" hidden></small></span></button>
+          </div>
+        </div>
+
+        <div class="dock">
+          <div class="dock-transport">
+            <button id="btn-play" class="key pink play-key" type="button" aria-label="Phát hoặc tạm dừng" title="Phím cách">
+              <svg id="play-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4" />
+              </svg>
+            </button>
+
+            <div class="wave-wrap" title="Bấm vào sóng nhạc để tua">
+              <div class="wave-clip">
+                <canvas id="wave-canvas" width="640" height="56"></canvas>
+                <div id="trim-mask-left" class="trim-mask left"></div>
+                <div id="trim-mask-right" class="trim-mask right"></div>
+              </div>
+              <div id="playhead" class="playhead"></div>
+            </div>
+
+            <span id="time-readout" class="time-readout tabular">00:00 / 00:00</span>
+          </div>
+
+          <div class="dock-trim">
+            <label class="trim-slider">
+              <span>Từ</span>
+              <input id="trim-start" type="range" min="0" max="28" step="0.5" value="0" />
+              <span id="trim-start-val" class="trim-val tabular">00:00</span>
+            </label>
+            <label class="trim-slider">
+              <span>Đến</span>
+              <input id="trim-end" type="range" min="1" max="28" step="0.5" value="28" />
+              <span id="trim-end-val" class="trim-val tabular">00:28</span>
+            </label>
+            <span class="trim-dur">Lấy <strong id="trim-dur-badge" class="tabular">28s</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="pane pane-script" aria-label="Lời bài hát">
+        <div class="pane-head">
+          <h1 class="pane-title">Lời bài hát</h1>
+          <span id="line-count" class="count tabular">0 câu</span>
+        </div>
+
+        <div class="track-meta">
+          <input id="song-title" type="text" value="MỘT MÀU CÔ ĐƠN" placeholder="Tên bài hát" aria-label="Tên bài hát" />
+          <input id="song-sub" type="text" value="REMIX · MIDNIGHT WATER" placeholder="Phụ đề hoặc bản phối" aria-label="Phụ đề" />
+          <label class="show-title" title="Hiện tên bài ở đầu video"><span>Hiện ở đầu video</span><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#eye" /></svg><input id="opt-header" class="switch" type="checkbox" aria-label="Hiện tên bài ở đầu video" checked /></label>
+        </div>
+
+        <div id="code-well" class="code-well">
+          <pre id="lyrics-paint" aria-hidden="true"></pre>
+          <textarea id="lyrics-editor" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" aria-label="Lời bài hát, mỗi câu một dòng"></textarea>
+        </div>
+        <div class="no-words">
+          <img src="assets/cat-sing.svg" alt="" />
+          <p><strong>Mẫu này chỉ chạy theo nhạc</strong><span id="no-words-say"></span></p>
+          <button id="btn-worded" class="key butter small" type="button"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#lines" /></svg>Dùng mẫu có lời</button>
+        </div>
+
+        <div class="script-keys">
+          <label class="key small code-pick" title="Lời bạn nhập tự thành code theo kiểu này">
+            <svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#code" /></svg><span>Kiểu code</span>
+            <select id="code-lang" aria-label="Kiểu code">
+              <option value="none">Không</option>
+              <option value="mix">Trộn</option>
+              <option value="own" hidden>Tự viết</option>
+            </select>
+          </label>
+          <button id="btn-find" class="key butter small" type="button"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#search" /></svg>Tìm lời</button>
+          <button id="btn-sync" class="key butter small" type="button"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#wave" /></svg>Khớp nhạc</button>
+        </div>
+        <button id="btn-write-done" class="key mint write-done" type="button"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#check" /></svg>Xong</button>
+
+        <div id="find" class="sync" hidden>
+          <div class="sync-head">
+            <div class="sync-say">
+              <h2 class="pane-title">Tìm lời</h2>
+              <p id="find-hint" aria-live="polite"></p>
+            </div>
+            <button id="find-other" class="key small" type="button" aria-label="Tìm bài khác" title="Tìm bài khác"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#search" /></svg></button>
+            <button id="find-close" class="key small" type="button" aria-label="Đóng" title="Đóng"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#close" /></svg></button>
+          </div>
+          <form id="find-form" class="find-form" novalidate>
+            <input id="find-q" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" maxlength="100" placeholder="Tên bài, tên ca sĩ" aria-label="Tên bài hát cần tìm" />
+            <button class="key butter small" type="submit" aria-label="Tìm" title="Tìm"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#search" /></svg></button>
+          </form>
+          <ol id="find-songs" class="sync-list songs"></ol>
+          <div class="find-else">
+            <button id="find-own" class="text-btn" type="button">Tự nhập lời</button>
+            <button id="find-bare" class="text-btn" type="button">Làm video không lời</button>
+          </div>
+          <ol id="find-lines" class="sync-list aim" hidden></ol>
+          <div id="find-foot" class="sync-foot">
+            <button id="find-pad" class="key butter sync-pad" type="button"><span>Nghe từ đầu đoạn</span><strong>Phát nhạc</strong></button>
+            <div id="find-row" class="sync-row">
+              <button id="find-again" class="key small" type="button"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#restart" /></svg>Từ đầu</button>
+              <button id="find-undo" class="key small" type="button"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#undo" /></svg>Bỏ chạm</button>
+              <button id="find-done" class="key mint small" type="button"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#check" /></svg>Khớp rồi</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="sync" class="sync" hidden>
+          <div class="sync-head">
+            <div class="sync-say">
+              <h2 class="pane-title">Khớp nhạc</h2>
+              <p id="sync-hint" class="tabular" aria-live="polite"></p>
+            </div>
+            <button id="sync-restart" class="key small" type="button"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#restart" /></svg>Gõ lại hết</button>
+            <button id="sync-done" class="key mint small" type="button" aria-label="Xong" title="Xong"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#check" /></svg></button>
+          </div>
+          <ol id="sync-list" class="sync-list"></ol>
+          <div id="sync-tap" class="sync-foot">
+            <button id="sync-pad" class="key butter sync-pad" type="button"><span id="pad-say"></span><strong id="pad-line"></strong></button>
+            <button id="sync-buy" class="key pink way" type="button" hidden>
+              <svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#spark" /></svg><span><strong>AI khớp giúp</strong>Không khớp được thì không trừ Xu</span><span id="sync-buy-xu" class="cost tabular"></span>
+            </button>
+            <div id="sync-tap-row" class="sync-row">
+              <button id="sync-undo" class="key small" type="button"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#undo" /></svg>Gõ lại câu trước</button>
+              <button id="sync-stop" class="key small" type="button"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#stop" /></svg>Dừng</button>
+            </div>
+          </div>
+          <div id="sync-fix" class="sync-foot">
+            <canvas id="sync-strip" class="sync-strip" title="Kéo vạch tới chỗ câu bắt đầu hát" aria-hidden="true"></canvas>
+            <div class="sync-row" role="group" aria-label="Chỉnh câu đang chọn">
+              <button id="sync-early" class="key small" type="button" aria-label="Sớm hơn 0,1 giây" title="Sớm hơn 0,1 giây (phím ←)"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#left" /></svg>0,1s</button>
+              <button id="sync-replay" class="key sky small" type="button" aria-label="Nghe lại câu này" title="Nghe lại câu này"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#replay" /></svg></button>
+              <button id="sync-late" class="key small" type="button" aria-label="Trễ hơn 0,1 giây" title="Trễ hơn 0,1 giây (phím →)">0,1s<svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#right" /></svg></button>
+              <button id="sync-all" class="key small" type="button" aria-pressed="false" title="Dời mọi câu cùng lúc"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#all" /></svg>Cả bài</button>
+            </div>
+          </div>
+        </div>
+        <p id="bpm-readout" class="script-hint tabular">Đang nghe nhịp bài hát</p>
+      </section>
+
+      <section class="pane pane-look" aria-label="Kho mẫu và xuất video">
+        <div class="look-tabs" role="group" aria-label="Chỉnh gì">
+          <button data-side="looks" type="button" aria-pressed="true">Mẫu <span id="look-count" class="tabular"></span></button>
+          <button data-side="photos" type="button" aria-pressed="false">Ảnh <span id="photo-count" class="tabular"></span></button>
+          <button data-side="tune" type="button" aria-pressed="false">Chỉnh</button>
+        </div>
+
+        <div class="look-scroll" data-panel="looks">
+          <div id="look-filter" class="look-filter" role="group" aria-label="Lọc mẫu">
+            <button data-tag="" type="button" aria-pressed="true">Tất cả</button>
+            <button data-tag="quiet" type="button" aria-pressed="false">Không lời</button>
+            <button data-tag="teen" type="button" aria-pressed="false">Teen</button>
+            <button data-tag="3d" type="button" aria-pressed="false">3D</button>
+            <button data-tag="remix" type="button" aria-pressed="false">Remix</button>
+            <button data-tag="chill" type="button" aria-pressed="false">Chill</button>
+            <button data-tag="photo" type="button" aria-pressed="false">Dùng ảnh</button>
+            <button data-tag="code" type="button" aria-pressed="false">Code</button>
+          </div>
+          <div id="look-grid" class="look-grid"></div>
+        </div>
+
+        <div class="look-scroll" data-panel="photos">
+          <div id="bg-group" class="look-group">
+            <div class="range-row"><h3 class="look-title">Ảnh của bạn</h3><span id="bg-count" class="tabular"></span></div>
+            <div id="bg-grid" class="bg-grid">
+              <label class="bg-add"><input id="bg-input" class="sr-only" type="file" accept="image/*" multiple /><b aria-hidden="true">+</b>Thêm ảnh</label>
+            </div>
+            <p id="bg-need" class="look-hint" hidden>Mẫu này đổi ảnh theo nhịp. Chưa thêm ảnh thì video dùng cảnh vẽ sẵn.</p>
+            <p id="bg-hint" class="look-hint"><span>Chọn nhiều ảnh một lần, kéo thả hoặc dán vào đây. </span>Ảnh chỉ lưu trên máy bạn.</p>
+            <div id="bg-dim-row" hidden>
+              <div class="range-row"><label for="opt-dim">Làm tối ảnh</label><span id="val-dim" class="tabular">50%</span></div>
+              <input id="opt-dim" type="range" min="0" max="85" value="50" />
+            </div>
+          </div>
+        </div>
+
+        <div class="look-scroll" data-panel="tune">
+          <div class="look-group">
+            <h2 class="pane-title">Xuất &amp; Tên gắn video</h2>
+            <div id="export-options" class="export-options" aria-label="Tùy chọn xuất">
+              <label class="exp-opt"><span>Khung hình</span><select id="exp-ratio"><option value="9:16">9:16 Dọc</option><option value="1:1">1:1 Vuông</option><option value="16:9">16:9 Ngang</option></select></label>
+              <label class="exp-opt"><span>Độ phân giải</span><select id="exp-res"><option value="1080p">1080p Full HD</option><option value="720p">720p HD</option><option value="4k">4K Ultra HD</option></select></label>
+              <label class="exp-opt"><span>Tốc độ khung</span><select id="exp-fps"><option value="30">30 FPS</option><option value="60">60 FPS (Mượt)</option><option value="24">24 FPS</option></select></label>
+              <label class="exp-opt"><span>Chất lượng</span><select id="exp-preset"><option value="high:mp4">Cao · MP4</option><option value="max:mp4">Siêu nét · MP4</option><option value="standard:mp4">Nhẹ · MP4</option><option value="high:webm">Cao · WebM</option></select></label>
+            </div>
+            <div class="look-custom-fields">
+              <label class="look-field"><span>Chữ gắn đáy</span><input id="opt-watermark" type="text" maxlength="80" value="made with lyriccode.vn" placeholder="Để trống nếu bỏ" /></label>
+              <label class="look-field"><span>Tên file tải về</span><input id="opt-filename" type="text" maxlength="80" placeholder="Mặc định theo mẫu" /></label>
+              <label class="switch-row span-2"><span>Hiện chữ gắn đáy cả trên 1080p/4K</span><input id="opt-watermark-1080" class="switch" type="checkbox" /></label>
+            </div>
+          </div>
+          <div class="look-group" data-basic>
+            <h2 class="pane-title">Trộn hiệu ứng &amp; Lia cam</h2>
+            <div id="preset-grid" class="preset-grid"></div>
+            <div class="mixer-grid">
+              <label class="look-field"><span>Không gian nền 3D</span><select id="opt-bg-scene"></select></label>
+              <label class="look-field"><span>Kiểu khối chữ</span><select id="opt-lyric-mode"></select></label>
+              <label class="look-field span-2"><span>Lia Camera</span><select id="opt-cam-mode"></select></label>
+            </div>
+          </div>
+          <div class="look-group" data-basic>
+            <label class="switch-row"><span>Giật beat theo nhịp nhạc</span><input id="opt-beat" class="switch" type="checkbox" /></label>
+            <label class="switch-row"><span>Bóng nước gợn sóng</span><input id="opt-water" class="switch" type="checkbox" checked /></label>
+            <label class="switch-row"><span>Sao và tim bay</span><input id="opt-sparkles" class="switch" type="checkbox" checked /></label>
+            <label class="switch-row"><span>Hạt RGB 3D</span><input id="opt-particles3d" class="switch" type="checkbox" /></label>
+            <label class="switch-row"><span>Phát sáng Bloom (GPU)</span><input id="opt-bloom" class="switch" type="checkbox" /></label>
+          </div>
+          <div class="look-group" data-basic>
+            <div class="range-row"><label for="opt-gimbal">Máy quay lượn</label><span id="val-gimbal" class="tabular">85%</span></div>
+            <input id="opt-gimbal" type="range" min="0" max="100" value="85" />
+            <div class="range-row"><label for="opt-glow">Độ phát sáng</label><span id="val-glow" class="tabular">90%</span></div>
+            <input id="opt-glow" type="range" min="20" max="140" value="90" />
+            <div class="range-row"><label for="opt-speed">Tốc độ gõ chữ</label><span id="val-speed" class="tabular">Nhanh</span></div>
+            <input id="opt-speed" type="range" min="35" max="95" value="55" />
+            <div class="range-row"><label for="opt-cursor-speed">Tốc độ lia con trỏ (Macro)</label><span id="val-cursor-speed" class="tabular">45% · Êm</span></div>
+            <input id="opt-cursor-speed" type="range" min="10" max="100" value="45" />
+          </div>
+        </div>
+
+        <div class="look-colors">
+          <p>Màu video <strong id="theme-name">Tím nước</strong></p>
+          <div id="theme-grid" class="theme-grid" role="group" aria-label="Màu video">
+            <button class="theme-chip active" data-theme="water-luxury" type="button" title="Tím nước" aria-pressed="true"><span class="swatch" style="--bg: #2a1040; --a: #d8b4fe; --b: #93e5ff; --c: #f9a8d4"></span><span class="sr-only">Tím nước</span></button>
+            <button class="theme-chip" data-theme="ocean" type="button" title="Đại dương" aria-pressed="false"><span class="swatch" style="--bg: #0b2748; --a: #8fa8ff; --b: #5ee0ff; --c: #a8fff0"></span><span class="sr-only">Đại dương</span></button>
+            <button class="theme-chip" data-theme="sakura" type="button" title="Sakura" aria-pressed="false"><span class="swatch" style="--bg: #3a1230; --a: #ff9ec7; --b: #fff0b3; --c: #ffc4dc"></span><span class="sr-only">Sakura</span></button>
+            <button class="theme-chip" data-theme="neon" type="button" title="Neon" aria-pressed="false"><span class="swatch" style="--bg: #1a2148; --a: #dda4f5; --b: #74dbff; --c: #ffe5a5"></span><span class="sr-only">Neon</span></button>
+            <button class="theme-chip" data-theme="sunset" type="button" title="Hoàng hôn" aria-pressed="false"><span class="swatch" style="--bg: #3b1822; --a: #ff7a93; --b: #ffcf70; --c: #ffb38a"></span><span class="sr-only">Hoàng hôn</span></button>
+            <button class="theme-chip" data-theme="terminal" type="button" title="Terminal" aria-pressed="false"><span class="swatch" style="--bg: #0a331c; --a: #a8ffcf; --b: #b6ff5c; --c: #6ee7a0"></span><span class="sr-only">Terminal</span></button>
+            <button class="theme-chip" data-theme="red-night" type="button" title="Đỏ đêm" aria-pressed="false"><span class="swatch" style="--bg: #40101c; --a: #ff5468; --b: #6aa8ff; --c: #ffd9cc"></span><span class="sr-only">Đỏ đêm</span></button>
+            <button class="theme-chip" data-theme="candy" type="button" title="Kẹo ngọt" aria-pressed="false"><span class="swatch" style="--bg: #2d2842; --a: #ff6fa3; --b: #a5ec70; --c: #ffe17a"></span><span class="sr-only">Kẹo ngọt</span></button>
+            <button class="theme-chip" data-theme="gold" type="button" title="Vàng kim" aria-pressed="false"><span class="swatch" style="--bg: #33240a; --a: #ffb23e; --b: #fff4d2; --c: #ffe08c"></span><span class="sr-only">Vàng kim</span></button>
+            <button class="theme-chip" data-theme="mono" type="button" title="Trắng đen" aria-pressed="false"><span class="swatch" style="--bg: #26282e; --a: #97a3b6; --b: #ffffff; --c: #c3cad6"></span><span class="sr-only">Trắng đen</span></button>
+            <button class="theme-chip" data-theme="rainy-blue" type="button" title="Đêm mưa" aria-pressed="false"><span class="swatch" style="--bg: #0f1b33; --a: #93b4e8; --b: #7dd3fc; --c: #cbd5e1"></span><span class="sr-only">Đêm mưa</span></button>
+            <button class="theme-chip" data-theme="nord-mist" type="button" title="Xám sương" aria-pressed="false"><span class="swatch" style="--bg: #1c2432; --a: #88c0d0; --b: #e5e9f0; --c: #ebcb8b"></span><span class="sr-only">Xám sương</span></button>
+            <button class="theme-chip" data-theme="mocha-lofi" type="button" title="Cà phê buồn" aria-pressed="false"><span class="swatch" style="--bg: #2a1d17; --a: #d9a773; --b: #f5e6d3; --c: #e2b49a"></span><span class="sr-only">Cà phê buồn</span></button>
+            <button class="theme-chip" data-theme="crimson-tear" type="button" title="Đỏ trầm" aria-pressed="false"><span class="swatch" style="--bg: #360f1b; --a: #fb7185; --b: #fde4cf; --c: #fda4af"></span><span class="sr-only">Đỏ trầm</span></button>
+            <button class="theme-chip" data-theme="monochrome" type="button" title="Đơn sắc" aria-pressed="false"><span class="swatch" style="--bg: #1c1c21; --a: #ffffff; --b: #a1a1aa; --c: #e4e4e7"></span><span class="sr-only">Đơn sắc</span></button>
+            <button class="theme-chip" data-theme="dracula" type="button" title="Dracula" aria-pressed="false"><span class="swatch" style="--bg: #282a36; --a: #ff79c6; --b: #8be9fd; --c: #50fa7b"></span><span class="sr-only">Dracula</span></button>
+            <button class="theme-chip" data-theme="tokyo-night" type="button" title="Tokyo Night" aria-pressed="false"><span class="swatch" style="--bg: #161d38; --a: #7aa2f7; --b: #7dcfff; --c: #bb9af7"></span><span class="sr-only">Tokyo Night</span></button>
+            <button class="theme-chip" data-theme="catppuccin" type="button" title="Pastel" aria-pressed="false"><span class="swatch" style="--bg: #242038; --a: #cba6f7; --b: #89dceb; --c: #fab387"></span><span class="sr-only">Pastel</span></button>
+            <button class="theme-chip" data-theme="cyberpunk" type="button" title="Cyberpunk" aria-pressed="false"><span class="swatch" style="--bg: #26103d; --a: #fde047; --b: #22d3ee; --c: #f43f5e"></span><span class="sr-only">Cyberpunk</span></button>
+            <button class="theme-chip" data-theme="mint-ice" type="button" title="Băng hà" aria-pressed="false"><span class="swatch" style="--bg: #0c313d; --a: #6ee7b7; --b: #67e8f9; --c: #e0f2fe"></span><span class="sr-only">Băng hà</span></button>
+          </div>
+        </div>
+
+        <div class="export-dock">
+          <div id="clip-part" class="look-filter clip-part tabular" role="group" aria-label="Độ dài video" hidden>
+            <button data-part="best" type="button" aria-pressed="false">30 giây hay nhất</button>
+            <button data-part="minute" type="button" aria-pressed="false">1 phút</button>
+            <button data-part="all" type="button" aria-pressed="true">Cả bài</button>
+          </div>
+          <p id="clip-note" class="clip-note tabular" hidden></p>
+          <div id="ai-pick" class="ai-pick" role="group" aria-label="Khớp nhạc bằng cách nào" hidden>
+            <p class="ai-on"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#spark" /></svg><span><strong>AI khớp</strong><small>Trả một lần mỗi bài</small></span><span id="ai-keep-xu" class="cost tabular">1.000 Xu</span></p>
+            <button id="ai-own" class="key ai-off" type="button"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#record" /></svg><span><strong>Tự khớp</strong><small>Chạm theo từng câu</small></span><span class="cost free">Miễn phí</span></button>
+          </div>
+          <button id="btn-export-pro" class="key pink export-key" type="button">
+            <span class="with-ico"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#download" /></svg><span><span id="export-pro-label">Xuất 1080P · 30fps · MP4</span><small id="pro-ai" class="pro-ai" hidden>Gồm luôn AI khớp</small></span></span><span id="export-cost" class="cost tabular">2.800 Xu</span>
+          </button>
+          <a id="btn-export-shopee" class="key sky export-key" target="_blank" rel="noopener sponsored" hidden>
+            <span class="with-ico"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#download" /></svg><span><span class="verb">Xuất </span>1080p qua Shopee</span></span><span class="cost free tabular" data-free>Miễn phí</span>
+          </a>
+          <p id="shopee-note" class="shopee-note" hidden>Bấm 1080p qua Shopee là bạn đồng ý mở Shopee qua link giới thiệu của web. Video không gắn tên.</p>
+          <button id="btn-export-free" class="key export-key" type="button">
+            <span class="with-ico"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#download" /></svg><span><span class="verb">Xuất </span>720p có gắn tên</span></span><span class="cost free tabular" data-free>Miễn phí</span>
+          </button>
+          <p class="export-note"><span id="pricing-hint" class="tabular">100 Xu mỗi giây, ít nhất 2.000 và nhiều nhất 15.000 Xu.</span>
+            <button id="btn-open-legal" class="text-btn" type="button">Điều khoản và bảo mật</button></p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Bảng chỉnh">
+      <button class="key down" data-tab="script" type="button" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#lines" /></svg>Lời</button>
+      <button class="key" data-tab="look" type="button" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#palette" /></svg>Mẫu</button>
+      <button class="key pink" data-tab="export" type="button" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#download" /></svg>Xuất video</button>
+    </nav>
+
+    <!-- MENU -->
+    <dialog id="menu-dialog" class="menu" aria-label="Menu">
+      <nav class="menu-rows">
+            <button type="button" data-guide><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#help" /></svg><span>Cách làm video<small>Xem clip 3 bước</small></span></button>
+            <button type="button" data-press="btn-tiktok"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#link" /></svg><span>Dán link TikTok</span></button>
+            <button type="button" data-press="audio-input"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#music" /></svg><span>Chọn nhạc trong máy</span></button>
+            <button type="button" data-press="btn-demo"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#disc" /></svg><span>Nghe thử nhạc mẫu</span></button>
+            <button type="button" data-press="btn-reel"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#swipe" /></svg><span>Lướt kho mẫu</span></button>
+            <button type="button" data-present data-gift><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#gift" /></svg><span>Gói quà tặng<small>Hộp quà có ảnh, lời nhắn, nhạc TikTok</small></span></button>
+            <button type="button" data-press="btn-wallet"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#wallet" /></svg><span>Ví Xu<small>Nạp Xu và lịch sử</small></span></button>
+            <button type="button" data-invite data-invite-on><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#friends" /></svg><span>Mời bạn, nhận Xu<small data-invite-each>Tới 6.000 Xu mỗi bạn</small></span></button>
+            <button type="button" data-chat="idea"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#pencil" /></svg><span>Góp ý, xin tính năng</span></button>
+            <button type="button" data-chat="bug"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#alert" /></svg><span>Báo sự cố</span></button>
+            <a id="menu-inbox" href="/admin" hidden><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#inbox" /></svg><span>Hộp thư của chủ web<small id="menu-inbox-count"></small></span></a>
+            <button type="button" data-press="btn-open-legal"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#doc" /></svg><span>Điều khoản và bảo mật</span></button>
+            <a href="/"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#home" /></svg><span>Trang chủ</span></a>
+      </nav>
+    </dialog>
+
+    <!-- NGƯỜI MỚI: xem clip, dán link là chạy -->
+    <dialog id="guide-dialog" class="guide" aria-labelledby="guide-title">
+      <img class="peek" src="assets/cat-sing.svg" alt="" />
+      <div class="dialog-inner">
+        <div class="dialog-head">
+          <h3 id="guide-title" tabindex="-1" autofocus>Ba bước là có video</h3>
+          <button class="icon-close" data-close="guide-dialog" type="button" aria-label="Đóng">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="guide-show">
+          <video id="guide-clip" class="guide-clip" data-src="assets/huong-dan.mp4?v=7" poster="assets/huong-dan.jpg?v=5" muted loop playsinline aria-label="Clip hướng dẫn: dán link TikTok, vuốt chọn mẫu, bấm Lưu video"></video>
+          <ol id="guide-steps" class="guide-steps">
+            <li><button type="button"><b>1</b><span><strong>Dán link TikTok</strong><small>Máy tự tìm lời, khớp nhạc</small></span></button></li>
+            <li><button type="button"><b>2</b><span><strong>Vuốt chọn mẫu</strong><small>Vuốt lên đổi mẫu, vuốt ngang đổi màu</small></span></button></li>
+            <li><button type="button"><b>3</b><span><strong>Bấm Lưu video</strong><small>Xem ưng rồi mới lưu</small></span></button></li>
+          </ol>
+        </div>
+        <form id="guide-form" class="stack-form" novalidate>
+          <div class="field">
+            <label for="guide-link">Dán link TikTok vào đây</label>
+            <span class="paste-box"><input id="guide-link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://vt.tiktok.com/..." /><button class="paste-key" type="button" aria-label="Dán link đã chép" title="Dán link đã chép"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#paste" /></svg></button></span>
+          </div>
+          <p id="guide-error" class="form-error" role="alert" hidden></p>
+          <div class="guide-keys">
+            <button class="key pink" type="submit"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#film" /></svg>Làm video</button>
+            <button id="guide-demo" class="key" type="button"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#swipe" /></svg>Thử bài mẫu</button>
+          </div>
+          <button id="guide-gift" class="key butter" type="button" data-gift><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#gift" /></svg>Hoặc gói thành hộp quà</button>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- DÁN LINK TIKTOK -->
+    <dialog id="tiktok-dialog" aria-labelledby="tiktok-title">
+      <img class="peek" src="assets/cat-sing.svg" alt="" />
+      <div class="dialog-inner">
+        <div class="dialog-head">
+          <div>
+            <h3 id="tiktok-title" tabindex="-1" autofocus>Dán link, ra video</h3>
+            <p class="dialog-sub" data-ai="Lấy nhạc từ video TikTok, tìm lời rồi tự khớp theo nhạc.">Lấy nhạc từ video TikTok, rồi tìm lời có sẵn của bài đó.</p>
+          </div>
+          <button class="icon-close" data-close="tiktok-dialog" type="button" aria-label="Đóng">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <form id="tiktok-form" class="stack-form" novalidate>
+          <div class="field">
+            <label for="tiktok-link">Link TikTok</label>
+            <span class="paste-box"><input id="tiktok-link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://vt.tiktok.com/..." /><button class="paste-key" type="button" aria-label="Dán link đã chép" title="Dán link đã chép"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#paste" /></svg></button></span>
+          </div>
+          <div id="tiktok-error" class="form-error" role="alert" hidden></div>
+          <button id="tiktok-report" class="report" type="button" data-chat="bug" hidden>Lỗi lạ? Báo cho mình</button>
+          <button id="tiktok-file" class="key sky" type="button" hidden><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#music" /></svg>Chọn file trong máy</button>
+          <div class="ways">
+            <button id="tiktok-own" class="key pink way" type="submit">
+              <svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#music" /></svg><span><strong>Lấy nhạc và lời</strong><span data-ai="Nhận ra bài thì ra luôn video">Có người khớp sẵn thì ra luôn video</span></span><span class="cost free">Thử miễn phí</span>
+            </button>
+            <button id="tiktok-bare" class="key way" type="button">
+              <svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#photo" /></svg><span><strong>Video không lời</strong>Sóng nhạc nhảy theo bass, hợp nhạc dài và nonstop</span><span class="cost free">Miễn phí</span>
+            </button>
+            <button id="tiktok-ai" class="key way" type="button" hidden>
+              <svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#spark" /></svg><span><strong>AI ra lời</strong>AI nghe 60 giây đầu rồi ra luôn video</span><span class="cost tabular" data-ai-xu>2.000 Xu</span>
+            </button>
+            <p id="tiktok-xu" class="field-hint tabular" hidden></p>
+          </div>
+          <p class="field-hint">Chỉ dùng video của bạn hoặc được phép dùng. <span data-ai="Nhạc, và khi cần thì cả hình, được gửi cho AI để khớp lời. "></span>Lời bạn khớp xong được lưu theo âm thanh TikTok để người sau dùng lại, không kèm tên bạn.</p>
+        </form>
+        <div id="tiktok-offer" class="stack-form" hidden>
+          <p class="dialog-sub"><strong>Bài này lạ, AI chưa nhận ra.</strong> AI mạnh hơn sẽ nghe kỹ lại và chép lời hiện trên hình. Không ra lời thì không trừ Xu.</p>
+          <div id="offer-error" class="form-error" role="alert" hidden></div>
+          <div class="ways">
+            <button id="offer-buy" class="key pink way" type="button">
+              <svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#spark" /></svg><span><strong>AI ra lời</strong>Khớp nhạc rồi ra luôn video</span><span class="cost tabular" data-ai-xu>2.000 Xu</span>
+            </button>
+            <button id="offer-own" class="key way" type="button">
+              <svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#search" /></svg><span><strong>Tự tìm lời</strong>Chọn bài hoặc tự nhập lời</span><span class="cost free">Miễn phí</span>
+            </button>
+            <button id="offer-bare" class="key way" type="button">
+              <svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#photo" /></svg><span><strong>Video không lời</strong>Ảnh với sóng nhạc nhảy theo bass</span><span class="cost free">Miễn phí</span>
+            </button>
+            <p id="offer-xu" class="field-hint tabular"></p>
+          </div>
+        </div>
+        <div id="tiktok-run" hidden>
+          <ol id="tiktok-steps" class="run-steps">
+            <li>Lấy video từ TikTok</li>
+            <li data-ai="Tìm lời và nghe để khớp">Tìm lời</li>
+            <li>Viết lời thành code</li>
+          </ol>
+          <button id="run-bare" class="key butter" type="button"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#photo" /></svg>Bỏ qua lời, ra video luôn</button>
+          <button id="tiktok-cancel" class="key" type="button"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#close" /></svg>Hủy</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- LƯU TỪ MÀN LƯỚT MẪU: các nút xuất của Studio được mượn sang đây lúc tấm này mở -->
+    <dialog id="save-dialog" closedby="any" aria-labelledby="save-title">
+      <img class="peek" src="assets/cat-sing.svg" alt="" />
+      <div class="dialog-inner">
+        <div class="dialog-head">
+          <h3 id="save-title">Lưu video</h3>
+          <button class="icon-close" data-close="save-dialog" type="button" aria-label="Đóng"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg></button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ĐANG MỞ TRONG TIKTOK, ZALO… TRÊN ANDROID: chỗ đó không tải video về máy được -->
+    <dialog id="chrome-dialog" aria-labelledby="chrome-title">
+      <img class="peek" src="assets/cat-sing.svg" alt="" />
+      <div class="dialog-inner">
+        <div class="dialog-head">
+          <div>
+            <h3 id="chrome-title">Mở bằng Chrome nhé</h3>
+            <p class="dialog-sub">Bạn đang xem trong <span id="chrome-app">một app khác</span>. Ở đây thường không lưu được video về máy.</p>
+          </div>
+        </div>
+        <p id="chrome-note" class="field-hint" hidden></p>
+        <a id="btn-open-chrome" class="key pink big" href="/studio"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#share" /></svg>Mở bằng Chrome</a>
+        <button id="btn-copy-chrome" class="key" type="button"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#copy" /></svg>Chép link</button>
+        <p id="chrome-more" class="field-hint" role="status" hidden>Chưa mở được? Bấm dấu ba chấm ở góc trên, chọn Mở bằng trình duyệt. Hoặc chép link rồi dán vào Chrome.</p>
+        <button id="btn-stay-here" class="text-btn auth-switch" data-close="chrome-dialog" type="button">Để sau</button>
+      </div>
+    </dialog>
+
+    <!-- XUẤT XONG -->
+    <dialog id="done-dialog" aria-labelledby="done-title">
+      <img class="peek" src="assets/cat-sing.svg" alt="" />
+      <div class="dialog-inner">
+        <div class="dialog-head">
+          <div>
+            <h3 id="done-title">Video xong rồi</h3>
+            <p class="dialog-sub">Bấm Lưu hoặc chia sẻ, rồi chọn lưu video vào thư viện ảnh hoặc gửi thẳng sang TikTok.</p>
+          </div>
+        </div>
+        <button id="btn-share-video" class="key pink big" type="button"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#share" /></svg>Lưu hoặc chia sẻ</button>
+        <button id="btn-save-video" class="key" type="button"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#download" /></svg>Tải file về máy</button>
+        <button id="btn-claim" class="key butter" type="button" hidden><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#gift" /></svg><span>Tạo tài khoản, nhận 1.000 Xu</span></button>
+        <button id="done-gift" class="key butter" type="button" data-gift><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#gift" /></svg>Gói bài này thành quà tặng</button>
+        <button class="key sky" type="button" data-invite data-invite-on><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#friends" /></svg>Mời bạn, nhận Xu</button>
+        <button class="text-btn auth-switch" data-close="done-dialog" type="button">Đóng</button>
+      </div>
+    </dialog>
+
+    <!-- QUAY LẠI TỪ SHOPEE: máy đời cũ cần một lần chạm mới cho phát tiếng để thu video -->
+    <dialog id="resume-dialog" aria-labelledby="resume-title">
+      <img class="peek" src="assets/cat-sing.svg" alt="" />
+      <div class="dialog-inner">
+        <div class="dialog-head">
+          <div>
+            <h3 id="resume-title">Xuất video nào</h3>
+            <p class="dialog-sub">Nhạc sẽ phát một lượt trong lúc xuất. Bạn giữ màn hình sáng tới khi xong nhé.</p>
+          </div>
+        </div>
+        <button id="btn-resume-export" class="key pink big" type="button"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#download" /></svg>Xuất video</button>
+        <button class="text-btn auth-switch" data-close="resume-dialog" type="button">Để sau</button>
+      </div>
+    </dialog>
+
+    <!-- AUTH MODAL -->
+    <dialog id="auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+      <img class="peek" src="assets/logo.svg" alt="" />
+      <div class="dialog-inner">
+        <div class="dialog-head">
+          <div>
+            <h3 id="auth-dialog-title">Đăng nhập</h3>
+            <p id="auth-dialog-sub" class="dialog-sub">Để giữ Xu và lời đã mua trên mọi máy.</p>
+          </div>
+          <button class="icon-close" data-close="auth-dialog" type="button" aria-label="Đóng">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <p id="auth-gift" class="first-gift tabular" hidden></p>
+        <form id="auth-form" class="stack-form" novalidate>
+          <div class="field">
+            <label for="auth-email">Email</label>
+            <input
+              id="auth-email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="minh@gmail.com"
+              aria-invalid="false"
+              data-error="email-error"
+            />
+            <div id="email-error" class="error-msg">Vui lòng nhập email hợp lệ dạng minh@gmail.com.</div>
+          </div>
+          <div class="field">
+            <label for="auth-password">Mật khẩu</label>
+            <input
+              id="auth-password"
+              name="password"
+              type="password"
+              required
+              minlength="8"
+              maxlength="200"
+              autocomplete="current-password"
+              aria-invalid="false"
+              data-error="password-error"
+            />
+            <div id="password-error" class="error-msg">Mật khẩu cần từ 8 ký tự trở lên.</div>
+          </div>
+          <div id="auth-error" class="form-error" role="alert" hidden></div>
+          <button id="btn-auth-submit" class="key pink" type="submit">Đăng nhập</button>
+          <button id="btn-auth-mode" class="text-btn auth-switch" type="button">Chưa có tài khoản? Tạo tài khoản</button>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- WALLET & VIETQR MODAL -->
+    <dialog id="wallet-dialog" closedby="any" aria-labelledby="wallet-dialog-title">
+      <img class="peek" src="assets/logo.svg" alt="" />
+      <div class="dialog-inner">
+        <div class="dialog-head">
+          <div>
+            <h3 id="wallet-dialog-title">Ví Xu</h3>
+            <p class="dialog-sub">Bạn đang có <strong id="modal-xu-balance" class="tabular">0 Xu</strong>. 1.000 Xu bằng 1.000đ.</p>
+          </div>
+          <button class="icon-close" data-close="wallet-dialog" type="button" aria-label="Đóng">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <div class="tab-bar" role="tablist">
+          <button class="tab-btn active" data-tab="topup" type="button" role="tab" aria-selected="true">Nạp Xu</button>
+          <button class="tab-btn" data-tab="invite" type="button" role="tab" aria-selected="false" data-invite-on>Mời bạn</button>
+          <button class="tab-btn" data-tab="history" type="button" role="tab" aria-selected="false">Lịch sử</button>
+        </div>
+
+        <div id="tab-topup" class="tab-panel">
+          <p id="topup-closed" class="dialog-sub" hidden>Nạp Xu chưa mở. Bạn vẫn dùng được số Xu đang có và xuất 720p miễn phí.</p>
+          <div id="topup-open">
+          <p id="topup-goal" class="topup-goal" hidden></p>
+          <p id="first-gift" class="first-gift" hidden></p>
+          <div id="pkg-grid" class="pkgs"></div>
+          <p class="field-hint">Số video tính theo bản 1080p dài 30 giây.</p>
+
+          <button class="key sky" type="button" data-invite data-invite-on><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#friends" /></svg>Chưa muốn nạp? Mời bạn nhận Xu</button>
+
+          <div class="custom-topup">
+            <label for="custom-vnd">Hoặc nhập số tiền khác (tối thiểu 19.000đ, bội số 1.000đ)</label>
+            <div class="custom-topup-row">
+              <input id="custom-vnd" type="number" min="19000" step="1000" value="29000" />
+              <button id="btn-create-qr" class="key pink small" type="button"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#qr" /></svg>Tạo mã VietQR</button>
+            </div>
+            <div id="custom-xu-preview" class="field-hint tabular"></div>
+          </div>
+
+          <div id="qr-panel" class="qr-panel" hidden>
+            <div class="qr-img-wrap">
+              <img id="vietqr-img" alt="Mã thanh toán VietQR" />
+              <div id="qr-fallback" class="qr-fallback" hidden>VIETQR</div>
+            </div>
+            <div id="qr-phone" class="qr-phone" hidden>
+              <button id="btn-save-qr" class="key pink" type="button"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#download" /></svg>Lưu ảnh mã QR</button>
+              <p class="field-hint">Mở app ngân hàng, bấm quét mã rồi chọn ảnh vừa lưu.</p>
+            </div>
+            <div class="qr-details">
+              <div class="qr-row"><span>Ngân hàng</span><strong id="qr-bank">--</strong></div>
+              <div class="qr-row"><span>Số tài khoản</span><strong id="qr-acc" class="tabular">--</strong> <button class="copy-btn" data-copy="qr-acc" type="button" aria-label="Chép số tài khoản" title="Chép số tài khoản"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#copy" /></svg></button></div>
+              <div class="qr-row"><span>Chủ tài khoản</span><strong id="qr-name">--</strong></div>
+              <div class="qr-row"><span>Số tiền</span><strong id="qr-amount" class="tabular">--</strong></div>
+              <div class="qr-row"><span>Nội dung CK</span><strong id="qr-code" class="code-hl">--</strong> <button class="copy-btn" data-copy="qr-code" type="button" aria-label="Chép nội dung chuyển khoản" title="Chép nội dung chuyển khoản"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#copy" /></svg></button></div>
+              <div id="qr-status" class="qr-status">Đang chờ chuyển khoản (tự động duyệt 3–10 giây)</div>
+              <button id="btn-simulate-paid" class="key small" type="button" hidden>Giả lập nhận chuyển khoản (Test)</button>
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <div id="tab-invite" class="tab-panel" hidden>
+          <p class="dialog-sub">Gửi link này cho bạn bè. Họ làm video, họ nạp thì bạn có Xu.</p>
+          <div class="invite-pays">
+            <div><b data-invite-use>+1.000 Xu</b><span>Mỗi người làm xong video đầu tiên, tối đa <span data-invite-most>5</span> người trong 30 ngày</span></div>
+            <div><b data-invite-topup>+5.000 Xu</b><span>Mỗi người nạp lần đầu, bao nhiêu người cũng được</span></div>
+          </div>
+          <div class="field">
+            <label for="invite-link">Link mời của bạn</label>
+            <span class="paste-box"><input id="invite-link" type="text" readonly placeholder="Đang tạo link" /><button id="btn-invite-copy" class="paste-key" type="button" aria-label="Chép link mời" title="Chép link mời"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#copy" /></svg></button></span>
+          </div>
+          <button id="btn-invite-share" class="key pink big" type="button"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#share" /></svg>Gửi cho bạn bè</button>
+          <p id="invite-score" class="first-gift tabular" role="status" hidden></p>
+          <p class="field-hint">Người được mời cũng có <span data-invite-friend>1.000 Xu</span> khi làm xong video đầu tiên, và <span data-invite-friend-topup>5.000 Xu</span> nếu nạp trong <span data-invite-days>7</span> ngày từ lúc tạo tài khoản. Người dùng chung wifi với bạn thì không tính.</p>
+        </div>
+
+        <div id="tab-history" class="tab-panel" hidden>
+          <div id="ledger-list" class="ledger-list"></div>
+        </div>
+
+        <p class="wallet-user"><span id="wallet-email"></span><button class="text-btn" data-logout type="button">Thoát</button></p>
+      </div>
+    </dialog>
+
+    <!-- LEGAL MODAL -->
+    <dialog id="legal-dialog" closedby="any" aria-labelledby="legal-title">
+      <img class="peek" src="assets/logo.svg" alt="" />
+      <div class="dialog-inner">
+        <div class="dialog-head">
+          <h3 id="legal-title">Điều khoản, bảo mật và chính sách Xu</h3>
+          <button class="icon-close" data-close="legal-dialog" type="button" aria-label="Đóng">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="legal-body">
+          <p><strong>1. Bảo mật nhạc &amp; bản quyền:</strong> File MP3/M4A và ảnh nền được ghép thành video ngay trong trình duyệt. Khi dán link TikTok, máy chủ tải video về cho bạn. Tên bài được tra trên Spotify; khi bạn bấm Tìm lời, trình duyệt của bạn hỏi thẳng kho lời mở LRCLIB. <span data-ai="Để tự khớp lời, kể cả khi bạn dùng nhạc của mình rồi dán lời, tối đa 3 phút nhạc được gửi tới dịch vụ AI ở nước ngoài (Groq, khi cần thì Cohere qua OpenRouter) để nghe ra chữ. Nếu bạn chọn trả Xu cho bài lạ hoặc để AI khớp giúp lời tự dán, nhạc được Cohere nghe lại; với bài lạ, khung hình của video có thể được gửi tới Gemini của Google, cũng qua OpenRouter, để chép lời hiện trên hình. "></span>Máy chủ không lưu trữ hay phát tán lại âm thanh, hình ảnh. Khi bạn xuất video làm từ link TikTok, hoặc trả Xu cho AI ra lời, lời kèm giờ và dấu độ to của đoạn nhạc được cất theo mã âm thanh TikTok để người dán video cùng âm thanh dùng lại, không hiện bạn là ai. Góp ý và báo sự cố bạn gửi được cất trong hộp thư của LyricCode và báo cho người làm web qua Discord. Bạn chịu trách nhiệm về quyền dùng nhạc và ảnh của mình.</p>
+          <p><strong>2. Quy đổi Xu Code:</strong> Tỉ giá cố định 1.000đ = 1.000 Xu Code (cộng thêm phần tặng theo mức nạp, ghi ngay trên bảng nạp Xu). Xuất 720p có watermark miễn phí (0 Xu). Lần nạp đầu từ 19.000đ được tặng thêm 3.000 Xu, mỗi người một lần. Xuất Full HD 1080×1920 bằng Xu trừ 100 Xu/giây (sàn 2.000 Xu, trần tối đa 15.000 Xu/lượt). Tìm lời, tự nhập lời, tự khớp nhạc và dùng lại lời đã có người khớp đều miễn phí. Bài do AI khớp nhạc thì xem thử miễn phí; lưu bản 720p hoặc xuất qua Shopee cần trả <span data-own-xu>1.000 Xu</span> mỗi phút nhạc, tính tối đa 3 phút, một lần cho mỗi bản nhạc, sửa lời hay đổi mẫu rồi lưu lại không trừ nữa; xuất 1080p bằng Xu đã gồm phần này. Bạn tự khớp lại quá nửa số câu thì không phải trả. Bài lạ mà AI không nhận ra thì bạn có thể trả <span data-ai-xu>2.000 Xu</span> cho AI ra lời: chỉ trừ khi có lời, làm lại đúng video đó không trừ lần nữa. Lời bạn tự dán mà AI hết lượt nghe thử trong ngày thì bạn tự khớp, hoặc trả trước đúng giá đó cho AI khớp: chỉ trừ khi khớp được từ nửa số câu, và lưu video không phải trả thêm.</p>
+          <p id="legal-shopee" hidden><strong>Link giới thiệu Shopee:</strong> Nút Xuất 1080p qua Shopee mở Shopee trong thẻ mới qua link giới thiệu của LyricCode. Nếu bạn mua hàng sau đó, LyricCode có thể nhận hoa hồng từ Shopee. Bạn không cần mua gì để xuất video.</p>
+          <p data-gift><strong>Quà tặng:</strong> Xem thử miễn phí, gói một món trừ <span data-gift-xu>19.000 Xu</span>, gồm link mở quà và video 1080p. Lúc bạn bấm gói, tên, ảnh, lời nhắn và đoạn nhạc được gửi lên máy chủ, giữ 180 ngày rồi xóa; riêng tên người nhận còn trong lịch sử Xu của bạn. Ai có link đều mở được, link không hiện trên công cụ tìm kiếm. Bạn sửa món quà không mất thêm Xu, gỡ lúc nào cũng được ở nút Gỡ quà trên trang món quà; gỡ rồi thì Xu không hoàn lại. Chỉ dùng ảnh và nhạc bạn được phép dùng. Món quà bị báo cáo là sai phạm có thể bị gỡ. Danh sách nhạc remix dẫn tới clip công khai của các kênh TikTok, web không giữ bản gốc; chủ nhạc muốn gỡ bài nào thì nhắn qua nút góp ý.</p>
+          <p data-invite-on><strong>Mời bạn nhận Xu:</strong> Người vào từ link mời của bạn xuất xong video đầu tiên, bản nào cũng được, thì bạn nhận <span data-invite-use>1.000 Xu</span>, nhiều nhất <span data-invite-most>5</span> người mỗi 30 ngày. Người đó tạo tài khoản từ link mời rồi nạp lần đầu từ 19.000đ thì bạn nhận thêm <span data-invite-topup>5.000 Xu</span>, không giới hạn số người. <strong>Người được mời</strong> nhận <span data-invite-friend>1.000 Xu</span> khi đã làm xong video đầu tiên và tạo tài khoản từ link mời trên cùng máy đó. Nạp lần đầu trong <span data-invite-days>7</span> ngày từ lúc tạo tài khoản thì quà nạp lần đầu là <span data-invite-friend-topup>5.000 Xu</span>, thay cho <span data-invite-usual>3.000 Xu</span>. Mỗi người, mỗi máy tính một lần. Dùng chung mạng với người mời, hoặc máy đã từng xuất video ở đây, thì không tính là người mới; nhiều người chung một mạng thì phần làm video chỉ tính một người cho mỗi người mời trong 30 ngày. Xu không đổi ra tiền. Để đếm, web cất mã mời, mã máy ngẫu nhiên và dấu địa chỉ mạng đã mã hoá của người được mời; người mời chỉ thấy số người, không thấy họ là ai. Xu có được nhờ gian lận có thể bị thu hồi.</p>
+          <p><strong>3. Hoàn Xu khi gián đoạn:</strong> Nếu quá trình xuất trên trình duyệt bị lỗi trước khi hoàn tất, bạn được phép xuất lại cùng cấu hình trong 15 phút (clip dài thì được lâu hơn) mà không bị trừ thêm Xu.</p>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="mobile.js"></script>
+    <script type="module" src="engine.js"></script>
+  </body>
+</html>

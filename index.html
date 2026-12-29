@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LyricCode: dán link TikTok, ra video code hoặc hộp quà</title>
+    <meta
+      name="description"
+      content="Dán link TikTok là có video lyric code dọc 1080×1920, hoặc hộp quà có tên, ảnh, lời nhắn chạy theo nhạc. Làm ngay trên trình duyệt."
+    />
+    <meta name="theme-color" content="#ffe3ec" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://codelyric.pages.dev/" />
+    <meta property="og:title" content="Dán link TikTok, ra video code" />
+    <meta property="og:description" content="Máy tự tìm lời, khớp nhạc, ra luôn video lyric code. Làm thử miễn phí." />
+    <meta property="og:image" content="https://codelyric.pages.dev/assets/moi.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="landing.css" />
+  </head>
+  <body>
+    <div class="hero-ground gingham">
+      <div class="wrap">
+        <header class="nav">
+          <a href="/" class="brand"><img src="assets/logo.svg" alt="" />LyricCode</a>
+          <div class="nav-actions">
+            <a href="#kho-mau" class="nav-link">Kho mẫu</a>
+            <a href="#gia" class="nav-link">Giá</a>
+            <a href="#qua-tang" class="key butter small nav-gift" data-gift><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#gift" /></svg>Quà tặng</a>
+            <a href="/admin" class="key butter small">Quản trị</a>
+            <a href="/studio" class="key small"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#film" /></svg>Vào Studio</a>
+            <button id="btn-menu" class="key small menu-key" type="button" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#menu" /></svg></button>
+          </div>
+        </header>
+        <dialog id="menu-dialog" class="menu" aria-label="Menu">
+          <nav class="menu-rows">
+            <a href="#cach-lam"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#help" /></svg><span>Cách làm video<small>Xem clip 3 bước</small></span></a>
+            <a href="#kho-mau"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#palette" /></svg><span>Kho mẫu<small>70 mẫu chạy theo nhạc</small></span></a>
+            <a href="#qua-tang" data-gift><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#gift" /></svg><span>Quà tặng<small>Hộp quà có ảnh, lời nhắn, nhạc TikTok</small></span></a>
+            <a href="#gia"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#wallet" /></svg><span>Bảng giá</span></a>
+            <a href="/studio"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#film" /></svg><span>Vào Studio</span></a>
+            <a href="/studio#moi" data-invite-on><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#friends" /></svg><span>Mời bạn, nhận Xu<small data-invite-each>Tới 6.000 Xu mỗi bạn</small></span></a>
+            <button type="button" data-chat="idea"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#pencil" /></svg><span>Góp ý, xin tính năng</span></button>
+            <button type="button" data-chat="bug"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#alert" /></svg><span>Báo sự cố</span></button>
+          </nav>
+        </dialog>
+
+        <main class="hero">
+          <div class="hero-copy">
+            <h1>Dán link TikTok, ra video code<span data-gift> hoặc hộp quà</span></h1>
+            <p class="lede">Máy tự tìm lời, khớp nhạc rồi chọn kiểu hợp bài.<span data-gift> Muốn tặng ai thì gói bài đó vào hộp quà, kèm tên, ảnh và lời nhắn.</span></p>
+            <p id="invited" class="invited" hidden>Bạn có quà từ link mời: <strong data-invite-friend>1.000 Xu</strong> khi làm xong video đầu tiên và tạo tài khoản, <strong data-invite-friend-topup>5.000 Xu</strong> nếu nạp lần đầu trong <span data-invite-days>7</span> ngày sau đó.</p>
+            <form id="link-form" class="link-form" action="/studio" novalidate>
+              <span class="paste-box"><input id="link-input" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://vt.tiktok.com/..." aria-label="Link TikTok" /><button class="paste-key" type="button" aria-label="Dán link đã chép" title="Dán link đã chép"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#paste" /></svg></button></span>
+              <button class="key pink big" type="submit"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#film" /></svg>Làm video</button>
+              <button class="key butter big" type="submit" value="gift" data-gift><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#gift" /></svg>Gói quà tặng</button>
+            </form>
+            <p id="link-note" class="link-note" aria-live="polite">Chỉ dùng video của bạn hoặc được phép dùng.<span data-ai=" Nhạc, và khi cần thì cả hình, được gửi cho AI để khớp lời."></span></p>
+          </div>
+
+          <a class="gift-day" href="/qua?kieu=birthday" data-gift><span class="gift-day-box"></span><span class="gift-day-say"><b>Có quà nè!</b><span>Mở thử hộp quà này</span></span></a>
+          <div class="hero-cta">
+            <a href="/studio" class="key small"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#music" /></svg>Dùng nhạc của bạn</a>
+            <span class="first-bonus"><span class="coin" aria-hidden="true">Xu</span><span>Lần nạp đầu tặng thêm <span id="gift-xu">3.000</span> Xu</span></span>
+          </div>
+
+          <div class="hero-film" id="cach-lam">
+            <video id="guide-clip" class="guide-clip" data-src="assets/huong-dan.mp4?v=7" poster="assets/huong-dan.jpg?v=5" muted loop playsinline aria-label="Clip hướng dẫn: dán link TikTok, vuốt chọn mẫu, bấm Lưu video"></video>
+          </div>
+
+          <div class="steps-case">
+            <img class="sitter s1" src="assets/memes/meo-vay.webp" alt="" loading="lazy" />
+            <img class="sitter s2" src="assets/memes/cho-shiba.webp" alt="" loading="lazy" />
+            <img class="sitter s3" src="assets/memes/meo-ba-dua.webp" alt="" loading="lazy" />
+            <ol id="guide-steps" class="guide-steps">
+              <li><button type="button"><b>1</b><span><strong>Dán link TikTok</strong><small>Trong TikTok bấm Chia sẻ, chọn Sao chép liên kết rồi dán vào đây. <span data-ai="Máy tự tìm lời và khớp theo nhạc.">Máy tự tìm lời có sẵn của bài.</span></small></span></button></li>
+              <li><button type="button"><b>2</b><span><strong>Vuốt chọn mẫu</strong><small>Kho có 70 mẫu và 10 màu, mẫu hợp bài được xếp lên trước. Vuốt lên đổi mẫu, vuốt ngang đổi màu.</small></span></button></li>
+              <li><button type="button"><b>3</b><span><strong>Bấm Lưu video</strong><small>Xem ưng rồi mới lưu. Video MP4 dọc, đăng TikTok được luôn.</small></span></button></li>
+            </ol>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <section class="present" id="qua-tang" data-gift>
+      <div class="wrap present-grid">
+        <div class="present-copy">
+          <h2>Tặng một hộp quà biết hát</h2>
+          <p>Dán link TikTok bài hai đứa hay nghe hoặc chạm chọn một bài Việt remix đang hot, điền tên, thêm ảnh với vài câu. Người nhận chạm vào hộp là nắp bật lên theo nhạc, rồi tên, ảnh và lời nhắn của bạn hiện ra theo bài đó.</p>
+          <form id="gift-form" class="link-form" action="/studio" novalidate>
+            <span class="paste-box"><input id="gift-input" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Link TikTok bài bạn thích" aria-label="Link TikTok của bài nhạc trong món quà" /><button class="paste-key" type="button" aria-label="Dán link đã chép" title="Dán link đã chép"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#paste" /></svg></button></span>
+            <button class="key pink big" type="submit"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#gift" /></svg>Gói quà</button>
+          </form>
+          <p id="gift-note" class="link-note" aria-live="polite">Chưa có link cũng gói được, trong đó có sẵn nhạc.</p>
+          <p class="present-price">Xem thử miễn phí. Ưng thì trả <b id="present-xu">19.000 Xu</b> một món, có link gửi đi và video 1080p.</p>
+        </div>
+        <div class="present-try">
+          <h3>Mở thử một hộp</h3>
+          <ul>
+            <li><a href="/qua?kieu=love"><canvas data-box="love" width="260" height="260" aria-hidden="true"></canvas>Người yêu</a></li>
+            <li><a href="/qua?kieu=birthday"><canvas data-box="birthday" width="260" height="260" aria-hidden="true"></canvas>Sinh nhật</a></li>
+            <li><a href="/qua?kieu=tet"><canvas data-box="tet" width="260" height="260" aria-hidden="true"></canvas>Năm mới</a></li>
+            <li><a href="/qua?kieu=friend"><canvas data-box="friend" width="260" height="260" aria-hidden="true"></canvas>Bạn thân</a></li>
+          </ul>
+        </div>
+        <a class="present-film" href="/qua?kieu=birthday" aria-label="Mở thử hộp quà sinh nhật">
+          <video id="present-clip" src="assets/qua/mo-qua.mp4" data-poster="assets/qua/mo-qua.jpg" muted loop playsinline preload="none"></video>
+        </a>
+      </div>
+    </section>
+
+    <section class="looks" id="kho-mau">
+      <div class="wrap">
+        <h2>Kho 70 mẫu, mẫu nào cũng chạy theo nhạc</h2>
+        <p class="looks-lede">Ưng mẫu nào thì bấm vào clip, Studio mở sẵn đúng mẫu đó. Mỗi mẫu đổi được mười màu.</p>
+        <h3>Mới ra lò</h3>
+        <p class="looks-lede">Có lời hay không lời đều đẹp: mèo đeo tai nghe quẹt đĩa, kim vít ga vọt theo tiếng bass, ly trà sữa nảy trân châu đúng phách.</p>
+        <ul class="look-row look-new">
+          <li><a href="/studio#mau=neko"><video src="assets/kho/neko.mp4?v=4" data-poster="assets/kho/neko.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Mèo DJ</a></li>
+          <li><a href="/studio#mau=marble"><video src="assets/kho/marble.mp4?v=4" data-poster="assets/kho/marble.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Vân đá</a></li>
+          <li><a href="/studio#mau=medusa"><video src="assets/kho/medusa.mp4?v=4" data-poster="assets/kho/medusa.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Sứa đêm</a></li>
+          <li><a href="/studio#mau=gauge"><video src="assets/kho/gauge.mp4?v=4" data-poster="assets/kho/gauge.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Vít ga</a></li>
+          <li><a href="/studio#mau=boba"><video src="assets/kho/boba.mp4?v=4" data-poster="assets/kho/boba.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Trà sữa</a></li>
+          <li><a href="/studio#mau=fire"><video src="assets/kho/fire.mp4?v=4" data-poster="assets/kho/fire.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Vòng lửa</a></li>
+          <li><a href="/studio#mau=heat"><video src="assets/kho/heat.mp4?v=4" data-poster="assets/kho/heat.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Ảnh nhiệt</a></li>
+          <li><a href="/studio#mau=plasma"><video src="assets/kho/plasma.mp4?v=4" data-poster="assets/kho/plasma.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Cầu điện</a></li>
+          <li><a href="/studio#mau=moth"><video src="assets/kho/moth.mp4?v=4" data-poster="assets/kho/moth.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Đàn bướm</a></li>
+          <li><a href="/studio#mau=manga"><video src="assets/kho/manga.mp4?v=4" data-poster="assets/kho/manga.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Truyện tranh</a></li>
+          <li><a href="/studio#mau=pixel"><video src="assets/kho/pixel.mp4?v=4" data-poster="assets/kho/pixel.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Game pixel</a></li>
+          <li><a href="/studio#mau=wheel"><video src="assets/kho/wheel.mp4?v=4" data-poster="assets/kho/wheel.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Đu quay</a></li>
+          <li><a href="/studio#mau=boom"><video src="assets/kho/boom.mp4?v=4" data-poster="assets/kho/boom.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Pháo hoa</a></li>
+          <li><a href="/studio#mau=stack"><video src="assets/kho/stack.mp4?v=4" data-poster="assets/kho/stack.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Dàn loa bass</a></li>
+          <li><a href="/studio#mau=kalei"><video src="assets/kho/kalei.mp4?v=4" data-poster="assets/kho/kalei.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Kính vạn hoa</a></li>
+          <li><a href="/studio#mau=sign"><video src="assets/kho/sign.mp4?v=4" data-poster="assets/kho/sign.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Biển LED</a></li>
+          <li><a href="/studio#mau=gem"><video src="assets/kho/gem.mp4?v=4" data-poster="assets/kho/gem.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Kim cương</a></li>
+          <li><a href="/studio#mau=planet"><video src="assets/kho/planet.mp4?v=4" data-poster="assets/kho/planet.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Hành tinh</a></li>
+          <li><a href="/studio#mau=ridge"><video src="assets/kho/ridge.mp4?v=4" data-poster="assets/kho/ridge.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Núi sóng</a></li>
+          <li><a href="/studio#mau=cubes"><video src="assets/kho/cubes.mp4?v=4" data-poster="assets/kho/cubes.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Khối nhảy</a></li>
+        </ul>
+        <h3>Mẫu code</h3>
+        <p class="looks-lede">Mỗi mẫu một thế giới riêng: trái tim ghép từ 6.400 ký tự đập theo trống, bàn phím tự gõ từng chữ lời, thành phố mà mỗi ô cửa sổ là một ký tự.</p>
+        <ul class="look-row look-teen">
+          <li><a href="/studio#mau=heart"><video src="assets/kho/heart.mp4?v=4" data-poster="assets/kho/heart.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Trái tim code</a></li>
+          <li><a href="/studio#mau=keys"><video src="assets/kho/keys.mp4?v=4" data-poster="assets/kho/keys.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Phím cơ</a></li>
+          <li><a href="/studio#mau=city"><video src="assets/kho/city.mp4?v=4" data-poster="assets/kho/city.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Thành phố code</a></li>
+          <li><a href="/studio#mau=garden"><video src="assets/kho/garden.mp4?v=4" data-poster="assets/kho/garden.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Vườn hoa code</a></li>
+          <li><a href="/studio#mau=ask"><video src="assets/kho/ask.mp4?v=4" data-poster="assets/kho/ask.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Hỏi AI</a></li>
+          <li><a href="/studio#mau=popup"><video src="assets/kho/popup.mp4?v=4" data-poster="assets/kho/popup.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Cửa sổ lỗi</a></li>
+          <li><a href="/studio#mau=ascii"><video src="assets/kho/ascii.mp4?v=4" data-poster="assets/kho/ascii.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Ảnh thành code</a></li>
+          <li><a href="/studio#mau=blocks"><video src="assets/kho/blocks.mp4?v=4" data-poster="assets/kho/blocks.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Khối lệnh</a></li>
+          <li><a href="/studio#mau=git"><video src="assets/kho/git.mp4?v=4" data-poster="assets/kho/git.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Hai nhánh</a></li>
+          <li><a href="/studio#mau=snap"><video src="assets/kho/snap.mp4?v=4" data-poster="assets/kho/snap.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Thẻ code</a></li>
+        </ul>
+        <h3>Không cần lời</h3>
+        <p class="looks-lede">Chỉ một bài nhạc với một tấm ảnh, sóng nhạc tự nhảy theo bass. Hợp với remix, nonstop, nhạc không ai hát.</p>
+        <ul class="look-row look-big">
+          <li><a href="/studio#mau=card"><video src="assets/kho/card.mp4?v=4" data-poster="assets/kho/card.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Thẻ nhạc 3D</a></li>
+          <li><a href="/studio#mau=halo"><video src="assets/kho/halo.mp4?v=4" data-poster="assets/kho/halo.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Vòng sóng</a></li>
+          <li><a href="/studio#mau=bump"><video src="assets/kho/bump.mp4?v=4" data-poster="assets/kho/bump.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Ảnh đập bass</a></li>
+          <li><a href="/studio#mau=tunnel"><video src="assets/kho/tunnel.mp4?v=4" data-poster="assets/kho/tunnel.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Đường hầm bass</a></li>
+          <li><a href="/studio#mau=floor"><video src="assets/kho/floor.mp4?v=4" data-poster="assets/kho/floor.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Sàn sóng</a></li>
+          <li><a href="/studio#mau=lock"><video src="assets/kho/lock.mp4?v=4" data-poster="assets/kho/lock.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Màn hình khóa</a></li>
+        </ul>
+        <h3>Hội bạn, lớp học</h3>
+        <p class="looks-lede">Đúng kiểu học sinh, sinh viên đang chơi: ảnh 0,5 quay mờ, photobooth, điện thoại gập, chữ kẹo dẻo. Bạn thả ảnh lớp, ảnh hội bạn vào là lên hình.</p>
+        <ul class="look-row look-teen">
+          <li><a href="/studio#mau=wide"><video src="assets/kho/wide.mp4?v=4" data-poster="assets/kho/wide.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>0,5 quay mờ</a></li>
+          <li><a href="/studio#mau=booth"><video src="assets/kho/booth.mp4?v=4" data-poster="assets/kho/booth.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Photobooth</a></li>
+          <li><a href="/studio#mau=jelly"><video src="assets/kho/jelly.mp4?v=4" data-poster="assets/kho/jelly.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Chữ kẹo dẻo</a></li>
+          <li><a href="/studio#mau=flip"><video src="assets/kho/flip.mp4?v=4" data-poster="assets/kho/flip.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Điện thoại gập</a></li>
+          <li><a href="/studio#mau=exam"><video src="assets/kho/exam.mp4?v=4" data-poster="assets/kho/exam.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Kiểm tra 15 phút</a></li>
+          <li><a href="/studio#mau=jump"><video src="assets/kho/jump.mp4?v=4" data-poster="assets/kho/jump.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Giật 2 ảnh</a></li>
+          <li><a href="/studio#mau=crack"><video src="assets/kho/crack.mp4?v=4" data-poster="assets/kho/crack.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Kính vỡ</a></li>
+          <li><a href="/studio#mau=loop"><video src="assets/kho/loop.mp4?v=4" data-poster="assets/kho/loop.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Ảnh vòng lặp</a></li>
+          <li><a href="/studio#mau=live"><video src="assets/kho/live.mp4?v=4" data-poster="assets/kho/live.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Phiên live</a></li>
+          <li><a href="/studio#mau=suy"><video src="assets/kho/suy.mp4?v=4" data-poster="assets/kho/suy.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Suy</a></li>
+        </ul>
+        <h3>Khung cảnh 3D</h3>
+        <p class="looks-lede">Dựng nguyên một khung cảnh quanh lời bài hát: sân khấu có khán giả, phố đêm mưa, mặt biển dưới trăng. Trống nện tới đâu, đèn và máy quay chạy tới đó.</p>
+        <ul class="look-row look-big">
+          <li><a href="/studio#mau=led"><video src="assets/kho/led.mp4?v=4" data-poster="assets/kho/led.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Đại nhạc hội</a></li>
+          <li><a href="/studio#mau=street"><video src="assets/kho/street.mp4?v=4" data-poster="assets/kho/street.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Phố neon</a></li>
+          <li><a href="/studio#mau=dust"><video src="assets/kho/dust.mp4?v=4" data-poster="assets/kho/dust.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Bụi sao</a></li>
+          <li><a href="/studio#mau=sea"><video src="assets/kho/sea.mp4?v=4" data-poster="assets/kho/sea.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Biển đêm</a></li>
+          <li><a href="/studio#mau=hole"><video src="assets/kho/hole.mp4?v=4" data-poster="assets/kho/hole.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Hố đen</a></li>
+          <li><a href="/studio#mau=glass"><video src="assets/kho/glass.mp4?v=4" data-poster="assets/kho/glass.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Thủy tinh</a></li>
+        </ul>
+        <h3>Ghép ảnh, lễ Tết</h3>
+        <p class="looks-lede">Có mẫu ghép ảnh của bạn đổi đúng phách, có mẫu dành cho Tết và Trung thu.</p>
+        <ul class="look-row">
+          <li><a href="/studio#mau=fly"><video src="assets/kho/fly.mp4?v=4" data-poster="assets/kho/fly.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Bay 3D</a></li>
+          <li><a href="/studio#mau=laptop"><video src="assets/kho/laptop.mp4?v=4" data-poster="assets/kho/laptop.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Laptop đêm</a></li>
+          <li><a href="/studio#mau=chrome"><video src="assets/kho/chrome.mp4?v=4" data-poster="assets/kho/chrome.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Kim loại lỏng</a></li>
+          <li><a href="/studio#mau=cutout"><video src="assets/kho/cutout.mp4?v=4" data-poster="assets/kho/cutout.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Chữ khoét ảnh</a></li>
+          <li><a href="/studio#mau=rain"><video src="assets/kho/rain.mp4?v=4" data-poster="assets/kho/rain.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Đêm mưa</a></li>
+          <li><a href="/studio#mau=poster"><video src="assets/kho/poster.mp4?v=4" data-poster="assets/kho/poster.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Nện nhịp</a></li>
+          <li><a href="/studio#mau=player"><video src="assets/kho/player.mp4?v=4" data-poster="assets/kho/player.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Trình phát nhạc</a></li>
+          <li><a href="/studio#mau=collage"><video src="assets/kho/collage.mp4?v=4" data-poster="assets/kho/collage.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Cắt dán</a></li>
+          <li><a href="/studio#mau=cinema"><video src="assets/kho/cinema.mp4?v=4" data-poster="assets/kho/cinema.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Điện ảnh</a></li>
+          <li><a href="/studio#mau=letter"><video src="assets/kho/letter.mp4?v=4" data-poster="assets/kho/letter.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Viết tay</a></li>
+          <li><a href="/studio#mau=chat"><video src="assets/kho/chat.mp4?v=4" data-poster="assets/kho/chat.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Tin nhắn</a></li>
+          <li><a href="/studio#mau=vinyl"><video src="assets/kho/vinyl.mp4?v=4" data-poster="assets/kho/vinyl.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Đĩa than</a></li>
+          <li><a href="/studio#mau=ring"><video src="assets/kho/ring.mp4?v=4" data-poster="assets/kho/ring.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Vòng ảnh 3D</a></li>
+          <li><a href="/studio#mau=tape"><video src="assets/kho/tape.mp4?v=4" data-poster="assets/kho/tape.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Băng từ</a></li>
+          <li><a href="/studio#mau=basic"><video src="assets/kho/basic.mp4?v=4" data-poster="assets/kho/basic.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Gõ code</a></li>
+          <li><a href="/studio#mau=tet"><video src="assets/kho/tet.mp4?v=4" data-poster="assets/kho/tet.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Đón Tết</a></li>
+          <li><a href="/studio#mau=lantern"><video src="assets/kho/lantern.mp4?v=4" data-poster="assets/kho/lantern.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Đèn lồng phố Hội</a></li>
+          <li><a href="/studio#mau=flag"><video src="assets/kho/flag.mp4?v=4" data-poster="assets/kho/flag.jpg?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>Phố cờ đỏ</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="toy">
+      <div class="wrap toy-grid">
+        <div class="toy-copy">
+          <h2>Gõ thử vài chữ</h2>
+          <p>Đây là mẫu Gõ code. Bấm phím nào chữ cũng chạy ra, bốn phím màu để đổi màu.</p>
+          <a href="/studio" class="key pink big"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#film" /></svg>Làm video của bạn</a>
+        </div>
+        <div class="phone">
+          <img class="sitter" src="assets/memes/meo-mexico.webp" alt="" loading="lazy" />
+          <div class="phone-body">
+            <canvas id="hero-canvas" role="img" aria-label="Video mẫu: lời bài hát được gõ ra như đang viết code"></canvas>
+          </div>
+        </div>
+        <div class="board" id="board">
+          <div class="board-case">
+            <div id="letters" aria-hidden="true"></div>
+            <div class="board-row">
+              <button class="key swatch-key" data-t="sakura" type="button" aria-pressed="true" aria-label="Màu hồng sakura" title="Hồng sakura" style="--c: #ff8db0; --s: #d9527f"></button>
+              <button class="key swatch-key" data-t="water" type="button" aria-pressed="false" aria-label="Màu tím nước" title="Tím nước" style="--c: #d3b5ff; --s: #9a72d6"></button>
+              <button class="key space" id="space-key" type="button">Gõ thử đi</button>
+              <button class="key swatch-key" data-t="ocean" type="button" aria-pressed="false" aria-label="Màu xanh biển" title="Xanh biển" style="--c: #a9dcff; --s: #62a8dc"></button>
+              <button class="key swatch-key" data-t="mint" type="button" aria-pressed="false" aria-label="Màu bạc hà" title="Bạc hà" style="--c: #a4ebca; --s: #58b98c"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="price" id="gia">
+      <div class="wrap price-grid">
+        <div class="price-copy">
+          <h2>Video dài bao nhiêu, tính bấy nhiêu</h2>
+          <p>Kéo bé mèo để xem giá. Xuất 1080p bằng Xu tính <span id="rate">100 Xu mỗi giây, ít nhất 2.000 và nhiều nhất 15.000 Xu</span>. 1.000 Xu bằng 1.000đ.</p>
+          <p id="topup-note" hidden>Nạp Xu chưa mở, hiện bạn xuất được bản miễn phí.</p>
+          <div id="topup-table" class="topup-table" hidden>
+            <h3>Nạp càng nhiều, tặng càng nhiều</h3>
+            <div id="pkg-rows" class="pkgs"></div>
+            <p>Tính theo video 1080p dài 30 giây. Lần nạp đầu được tặng thêm <span id="gift-more">3.000</span> Xu nữa.</p>
+          </div>
+          <a class="invite-strip" href="/studio#moi" data-invite-on><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#friends" /></svg><span><strong>Mời bạn, nhận Xu khỏi cần nạp</strong><span>Mỗi người làm xong video đầu tiên, bạn được <span data-invite-use>1.000 Xu</span>. Người đó nạp lần đầu, thêm <span data-invite-topup>5.000 Xu</span>. Người được mời cũng có quà.</span></span></a>
+        </div>
+        <div class="calc">
+          <img class="sitter c1" src="assets/memes/meo-tam-the.webp" alt="" loading="lazy" />
+          <img class="sitter c2" src="assets/memes/meo-kinh.webp" alt="" loading="lazy" />
+          <label class="calc-top" for="calc-sec">
+            <span>Độ dài video</span>
+            <output id="calc-len" for="calc-sec" class="tabular">28 giây</output>
+          </label>
+          <input id="calc-sec" type="range" min="5" max="180" step="1" value="28" />
+          <div class="calc-row free">
+            <div><strong>720p</strong><span id="free-note">Có tên LyricCode ở góc dưới</span></div>
+            <b>Miễn phí</b>
+          </div>
+          <div id="shopee-row" class="calc-row free" hidden>
+            <div><strong>1080p qua Shopee</strong><span>Mẫu Gõ code, không gắn tên, bấm xuất là mở Shopee</span></div>
+            <b>Miễn phí</b>
+          </div>
+          <div class="calc-row pro">
+            <div><strong>1080p</strong><span id="pro-note">Không gắn tên, gồm luôn AI khớp</span></div>
+            <b id="calc-cost" class="tabular">2.800 Xu</b>
+          </div>
+          <div class="calc-row pro" data-gift>
+            <div><strong>Một món quà tặng</strong><span>Link mở quà giữ 6 tháng, kèm video 1080p</span></div>
+            <b id="present-cost" class="tabular">19.000 Xu</b>
+          </div>
+          <div class="calc-lyrics">
+            <h3>Phần lời</h3>
+            <div class="calc-row free">
+              <div><strong>Tự khớp nhạc</strong><span>Nhạc hát tới câu nào, bạn chạm câu đó</span></div>
+              <b>Miễn phí</b>
+            </div>
+            <div id="own-row" class="calc-row pro" hidden>
+              <div><strong>AI khớp nhạc</strong><span>Mỗi phút nhạc. Xem thử miễn phí, lưu mới trả</span></div>
+              <b id="own-cost" class="tabular">1.000 Xu</b>
+            </div>
+            <div id="ai-row" class="calc-row pro" hidden>
+              <div><strong>AI ra lời bài lạ</strong><span>Khi máy không tìm ra lời có sẵn, có lời mới trừ</span></div>
+              <b id="ai-cost" class="tabular">2.000 Xu</b>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="outro gingham">
+      <div class="wrap">
+        <h2>Bài nào đang kẹt trong đầu bạn?</h2>
+        <a href="/studio" class="key pink big"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=9#film" /></svg>Làm video</a>
+      </div>
+      <div class="parade" aria-hidden="true">
+        <img class="extra" src="assets/memes/cho-becgie.webp" alt="" loading="lazy" />
+        <img src="assets/memes/meo-trang.webp" alt="" loading="lazy" />
+        <img src="assets/memes/cho-cheems.webp" alt="" loading="lazy" />
+        <img class="wide" src="assets/memes/meo-ba-dua.webp" alt="" loading="lazy" />
+        <img src="assets/memes/cho-husky.webp" alt="" loading="lazy" />
+        <img src="assets/memes/meo-kinh.webp" alt="" loading="lazy" />
+        <img class="extra" src="assets/memes/meo-van.webp" alt="" loading="lazy" />
+      </div>
+    </section>
+    <footer class="foot">
+      <div class="wrap">
+        <span>Xuất video chạy tốt nhất trên Chrome và Edge.</span>
+        <a href="/studio">Vào Studio</a>
+      </div>
+    </footer>
+
+    <script type="module" src="landing.js"></script>
+  </body>
+</html>

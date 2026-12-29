@@ -1,0 +1,322 @@
+/*
+ * LyricCode: bàn phím cơ kẹo ngọt.
+ * Mọi nút là một phím: có mặt phím, có thành phím, bấm thì lún xuống.
+ * Màu phím mang nghĩa: hồng = việc chính, bơ = Xu, bạc hà = xong/đang bật, xanh trời = nhạc và nhịp, trắng = phụ.
+ */
+/* Cherry Bomb One đặt sai dấu ở 14 chữ Việt ("Gửi" thành "Gủi", "Ngọc" viết hoa có chấm trên đầu). Bản vá chỉ có
+   14 chữ đó, khai cùng tên phông và đứng sau nên được ưu tiên, kể cả khi vẽ trên canvas. */
+@font-face {
+  font-family: "Cherry Bomb One";
+  src: url("/assets/fonts/CherryBombDauViet.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+1EA0, U+1EAD, U+1EB8, U+1ECA, U+1ECC, U+1ED9, U+1EE2, U+1EE4, U+1EE9, U+1EEB, U+1EED, U+1EEF, U+1EF1, U+1EF5;
+}
+
+:root {
+  color-scheme: light;
+  --milk: #ffe3ec;
+  --milk-check: #ffd6e3;
+  --case: #ffffff;
+  --case-side: #f0bfd0;
+  --well: #fff4f8;
+  --line: #f7dbe5;
+  --ink: #4b2142;
+  --muted: #7b5570;
+  --pink: #ff8db0;
+  --pink-side: #d9527f;
+  --butter: #ffd970;
+  --butter-side: #dfa62f;
+  --mint: #a4ebca;
+  --mint-side: #58b98c;
+  --sky: #a9dcff;
+  --sky-side: #62a8dc;
+  --white-side: #e3c5d2;
+  --danger: #b3123f;
+  --good: #146c47;
+  --screen: #14081d;
+  --display: "Cherry Bomb One", "M PLUS Rounded 1c", system-ui, sans-serif;
+  --body: "M PLUS Rounded 1c", ui-rounded, system-ui, sans-serif;
+  --mono: "JetBrainsMono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+body {
+  background: var(--milk);
+  color: var(--ink);
+  font-family: var(--body);
+  font-weight: 500;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; color: inherit; }
+button, label, input, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+::selection { background: var(--butter); color: var(--ink); }
+
+.gingham {
+  background-color: var(--milk);
+  background-image:
+    linear-gradient(90deg, color-mix(in srgb, var(--milk-check) 70%, transparent) 50%, transparent 50%),
+    linear-gradient(color-mix(in srgb, var(--milk-check) 70%, transparent) 50%, transparent 50%);
+  background-size: 56px 56px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--display);
+  font-size: 24px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.brand img { width: 36px; height: 36px; }
+
+/* ── Phím ── */
+.key {
+  --face: var(--case);
+  --side: var(--white-side);
+  --deep: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  margin-bottom: var(--deep);
+  border: 0;
+  border-radius: 15px;
+  background: var(--face);
+  box-shadow: 0 var(--deep) 0 var(--side);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition: transform 70ms ease-out, box-shadow 70ms ease-out;
+}
+.ico { flex: none; width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.key.pink { --face: var(--pink); --side: var(--pink-side); }
+.key.butter { --face: var(--butter); --side: var(--butter-side); }
+.key.mint { --face: var(--mint); --side: var(--mint-side); }
+.key.sky { --face: var(--sky); --side: var(--sky-side); }
+.key.small { --deep: 4px; min-height: 36px; padding: 0 13px; border-radius: 12px; font-size: 13.5px; }
+.key.big { --deep: 7px; min-height: 58px; padding: 0 28px; border-radius: 19px; font-size: 18px; }
+
+@media (hover: hover) {
+  .key:hover { transform: translateY(-1px); box-shadow: 0 calc(var(--deep) + 1px) 0 var(--side); }
+}
+.key:active, .key.down {
+  transform: translateY(calc(var(--deep) - 1px));
+  box-shadow: 0 1px 0 var(--side);
+}
+.key:disabled { opacity: 0.55; cursor: default; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ── Menu ── */
+.menu-key { width: 44px; padding: 0 !important; font-size: 15px; }
+.menu {
+  position: fixed;
+  inset: 72px max(20px, calc(50% - 560px)) auto auto;
+  width: 292px;
+  margin: 0;
+  padding: 10px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--case);
+  color: var(--ink);
+  box-shadow: 0 8px 0 var(--case-side);
+}
+.menu::backdrop { background: rgb(75 33 66 / 0.4); }
+.menu-rows { display: grid; gap: 2px; }
+.menu-rows > * { display: flex; align-items: center; gap: 13px; width: 100%; min-height: 50px; padding: 6px 13px; border: 0; border-radius: 15px; background: none; font-weight: 700; font-size: 16px; line-height: 1.25; text-align: left; cursor: pointer; }
+.menu-rows > :hover { background: var(--well); }
+.menu-rows > :focus-visible { outline-offset: -3px; }
+.menu-rows .ico { width: 23px; height: 23px; color: var(--pink-side); }
+.menu-rows small { display: block; color: var(--muted); font-size: 13.5px; font-weight: 500; }
+@media (max-width: 760px) {
+  .menu { inset: auto 0 0; width: 100%; max-width: none; padding: 14px 12px calc(14px + env(safe-area-inset-bottom)); border-radius: 26px 26px 0 0; box-shadow: none; }
+}
+
+/* ── Clip hướng dẫn và ba bước ── */
+.guide-clip { display: block; aspect-ratio: 9 / 16; border-radius: 22px; background: var(--milk); object-fit: cover; cursor: pointer; }
+.guide-steps { display: grid; gap: 8px; list-style: none; }
+.guide-steps button { display: flex; align-items: flex-start; gap: 13px; width: 100%; padding: 12px 14px; border: 0; border-radius: 19px; background: none; font-weight: 500; line-height: 1.4; text-align: left; color: var(--muted); cursor: pointer; }
+.guide-steps b { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; background: var(--milk); color: var(--ink); font-family: var(--display); font-weight: 400; font-size: 19px; }
+.guide-steps strong { display: block; color: var(--ink); font-weight: 800; }
+.guide-steps small { font-size: inherit; }
+.guide-steps .now button { background: var(--well); }
+.guide-steps .now b { background: var(--pink); }
+
+/* ── Nút dán nằm trong ô link ── */
+.paste-box { position: relative; display: block; min-width: 0; }
+.paste-box input { width: 100%; height: 100%; padding-right: 58px; }
+.paste-key {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 40px;
+  margin-top: -20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--pink);
+  color: var(--ink);
+  cursor: pointer;
+}
+.paste-key:hover { filter: brightness(1.04); }
+.paste-key:active { transform: scale(0.94); }
+.paste-key:disabled { opacity: 0.55; }
+
+/* ── Bảng nạp Xu: trang chủ và ví ── */
+.pkgs { container-type: inline-size; display: grid; gap: 8px; }
+.pkg {
+  position: relative;
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 62px;
+  padding: 8px 14px;
+  border: 3px solid transparent;
+  border-radius: 19px;
+  background: #fff3cf;
+  color: var(--ink);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.pkg:hover { background: #ffecb3; }
+.pkg.active { border-color: var(--butter-side); }
+.pkg-vnd { font-family: var(--display); font-size: 22px; line-height: 1.2; white-space: nowrap; }
+.pkg-xu strong { display: block; white-space: nowrap; font-weight: 800; font-size: 16px; line-height: 1.3; }
+.pkg-xu small { color: var(--muted); font-size: 13.5px; white-space: nowrap; }
+.pkg-more { padding: 5px 10px; border-radius: 10px; background: var(--butter); font-weight: 800; font-size: 13.5px; white-space: nowrap; }
+.pkg.pick { background: #ffe0ea; }
+.pkg.pick:hover { background: #ffd3e1; }
+.pkg.pick.active { border-color: var(--pink-side); }
+.pkg.pick .pkg-more { background: var(--pink); }
+.pkg-pick { position: absolute; top: -11px; right: 12px; padding: 1px 9px; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 800; font-size: 12px; }
+/* Khung hẹp thì xếp hai dòng: giá và Xu ở trên, số video và phần tặng ở dưới, kẻo gói lớn đè chữ lên nhau. */
+@container (max-width: 400px) {
+  .pkg { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; padding-block: 9px; }
+  .pkg-xu { display: contents; }
+  .pkg-xu strong { grid-area: 1 / 2; justify-self: end; font-size: 18px; }
+  .pkg-xu small { grid-area: 2 / 1; }
+  .pkg-more { grid-area: 2 / 2; justify-self: end; padding-block: 2px; }
+}
+
+/* ── Mèo góp ý, ô chat, và nhịp nhún chung với hộp quà ── */
+.pal { position: fixed; right: 22px; bottom: 20px; z-index: 40; }
+.pal-key { display: block; width: 74px; height: 74px; padding: 0; border: 0; border-radius: 22px; background: none; cursor: pointer; }
+.hop { display: block; width: 100%; height: 100%; overflow: visible; }
+.hop > g { transform-box: fill-box; transform-origin: 50% 100%; }
+.hop-shade { fill: rgb(75 33 66 / 0.18); transform-box: fill-box; transform-origin: 50% 50%; }
+:is(a, button):hover > .hop .hop-top { transform: translateY(-5px) rotate(-7deg); }
+.hop-top { transition: transform 0.18s cubic-bezier(0.3, 1.6, 0.6, 1); }
+.hop-body { animation: hop-body 5s linear infinite; }
+.hop-top { animation: hop-top 5s linear infinite; }
+.hop-shade { animation: hop-shade 5s linear infinite; }
+:is(.calm, .chat-head) .hop > * { animation: none; }
+.pal.asking .hop > * { animation-duration: 1.7s; }
+/* Lấy đà, bật lên, nắp bung trễ một nhịp, chạm đất thì bẹp xuống; hai cái liền rồi nghỉ. */
+@keyframes hop-body {
+  0%, 32%, 100% { transform: none; animation-timing-function: ease-out; }
+  3%, 17% { transform: scale(1.1, 0.84); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  8.5%, 22% { transform: translateY(-13px) scale(0.95, 1.07); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4); }
+  14%, 27% { transform: scale(1.07, 0.9); animation-timing-function: ease-out; }
+}
+@keyframes hop-top {
+  0%, 34%, 100% { transform: none; animation-timing-function: ease-out; }
+  3%, 17% { transform: translateY(5px); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  9.5%, 23% { transform: translateY(-23px) rotate(-9deg); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4); }
+  15.5%, 28.5% { transform: translateY(3px); animation-timing-function: ease-out; }
+}
+@keyframes hop-shade {
+  0%, 3%, 14%, 17%, 27%, 100% { transform: none; }
+  8.5%, 22% { transform: scale(0.7); }
+}
+.pal-ask {
+  position: absolute;
+  right: calc(100% + 8px);
+  top: 50%;
+  translate: 0 -50%;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 17px;
+  background: var(--case);
+  box-shadow: 0 5px 0 var(--case-side);
+  font-weight: 800;
+  font-size: 15.5px;
+  white-space: nowrap;
+  cursor: pointer;
+  animation: pal-ask 0.3s cubic-bezier(0.3, 1.6, 0.6, 1);
+}
+.pal-ask::after { content: ""; position: absolute; right: -7px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 4px; background: var(--case); rotate: 45deg; }
+@keyframes pal-ask { from { opacity: 0; transform: scale(0.7); } }
+
+.chat {
+  position: fixed;
+  inset: auto 22px 20px auto;
+  z-index: 60;
+  width: 372px;
+  max-width: none;
+  max-height: none;
+  height: min(560px, 100dvh - 40px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 28px;
+  background: var(--case);
+  color: var(--ink);
+  box-shadow: 0 8px 0 var(--case-side), 0 0 0 1px var(--line);
+  overflow: hidden;
+}
+.chat[open] { display: flex; flex-direction: column; animation: chat-in 0.24s cubic-bezier(0.3, 1.4, 0.6, 1); }
+.chat::backdrop { background: rgb(75 33 66 / 0.4); }
+@keyframes chat-in { from { opacity: 0; transform: translateY(26px) scale(0.96); } }
+.chat-head { display: flex; align-items: center; gap: 11px; padding: 14px 14px 12px 18px; }
+.chat-head > svg { flex: none; width: 38px; height: 38px; }
+.chat-head h3 { flex: 1; font-family: var(--display); font-weight: 400; font-size: 23px; line-height: 1.2; }
+.chat-close { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 14px; background: var(--milk); cursor: pointer; }
+.chat-log { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 9px; padding: 16px 14px; overflow-y: auto; overscroll-behavior: contain; background: var(--well); outline: none; }
+.chat-line { max-width: 86%; padding: 10px 14px; border-radius: 18px 18px 18px 6px; background: var(--case); line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; }
+.chat-line.me { align-self: flex-end; border-radius: 18px 18px 6px; background: var(--pink); }
+.chat-line.going { opacity: 0.6; }
+.chat-picks { display: grid; gap: 7px; justify-items: start; }
+.chat-picks .key { min-height: 42px; font-size: 15px; }
+.chat-note { padding: 0 6px; color: var(--muted); font-size: 13.5px; }
+.chat-contact { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.chat-contact input { flex: 1; min-width: 0; height: 40px; padding: 0 12px; border: 0; border-radius: 12px; background: var(--well); font-size: 16px; }
+.chat-contact .key { min-height: 38px; }
+.chat-next { min-height: 40px; padding: 0 6px; border: 0; background: none; color: var(--pink-side); font-weight: 800; font-size: 14.5px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.chat-form { display: flex; align-items: flex-end; gap: 9px; padding: 11px 12px 9px 14px; }
+.chat-form textarea { flex: 1; min-width: 0; min-height: 46px; max-height: 132px; padding: 11px 14px; border: 0; border-radius: 16px; background: var(--well); font-size: 16px; line-height: 1.45; resize: none; }
+.chat-form textarea::placeholder, .chat-contact input::placeholder { color: var(--muted); opacity: 0.85; }
+.chat-form .key { width: 50px; min-height: 44px; padding: 0; border-radius: 15px; font-size: 16px; }
+.chat :is(input, textarea):focus-visible { outline-width: 2px; outline-offset: -2px; }
+.chat-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.report { justify-self: start; min-height: 36px; padding: 0 4px; border: 0; background: none; color: var(--danger); font-weight: 700; font-size: 14.5px; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+@media (max-width: 760px) {
+  .pal { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .pal-key { width: 62px; height: 62px; }
+  .pal-ask { font-size: 14.5px; }
+  .chat { inset: auto 0 var(--under, 0px); width: 100%; height: min(560px, var(--seen, 100dvh) - 14px); border-radius: 26px 26px 0 0; box-shadow: none; }
+  .chat-form { padding-bottom: calc(9px + env(safe-area-inset-bottom)); }
+}
